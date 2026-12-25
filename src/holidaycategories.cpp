@@ -7,7 +7,6 @@
 
 #include "holidaycategories.h"
 
-#include <QDebug>
 #include <QObject>
 #include <QStringLiteral>
 

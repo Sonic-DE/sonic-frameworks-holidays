@@ -9,7 +9,6 @@
 #include "testcategories.h"
 #include "holidaycategories.h"
 
-#include <QDebug>
 #include <QTest>
 
 QTEST_MAIN(CategoriesTest)

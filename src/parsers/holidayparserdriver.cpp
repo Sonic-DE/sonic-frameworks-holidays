@@ -9,7 +9,7 @@
 #include "astroseasons.h"
 #include "holiday_p.h"
 #include "holidayparserdriver_p.h"
-#include "kholidays_debug.h"
+#include <Sonic/Logging/Log>
 
 using namespace KHolidays;
 
@@ -118,7 +118,7 @@ Holiday::List HolidayParserDriver::parseHolidays(int calendarYear, QCalendarSyst
 
 void HolidayParserDriver::error(const QString &errorMessage)
 {
-    qCDebug(KHOLIDAYS_LOG) << errorMessage;
+    sonicDebug() << errorMessage;
 }
 
 void HolidayParserDriver::parse()

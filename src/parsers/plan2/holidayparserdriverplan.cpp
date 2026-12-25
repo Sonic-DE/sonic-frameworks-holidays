@@ -22,7 +22,7 @@
 #include "holidayparserdriverplan_p.h"
 #include "holidayparserplan.hpp"
 #include "holidayscannerplan_p.h"
-#include "kholidays_debug.h"
+#include <Sonic/Logging/Log>
 
 #include <QFileInfo>
 
@@ -66,13 +66,13 @@ HolidayParserDriverPlan::~HolidayParserDriverPlan()
 
 void HolidayParserDriverPlan::error(const KHolidays::location &errorLocation, const QString &errorMessage)
 {
-    qCCritical(KHOLIDAYS_LOG).nospace() << *errorLocation.begin.filename << ":" << errorLocation.begin.line << ":" << errorLocation.begin.column << ": "
-                                        << errorMessage;
+    sonicCritical().nospace() << *errorLocation.begin.filename << ":" << errorLocation.begin.line << ":" << errorLocation.begin.column << ": "
+                              << errorMessage;
 }
 
 void HolidayParserDriverPlan::error(const QString &errorMessage)
 {
-    qCCritical(KHOLIDAYS_LOG) << errorMessage;
+    sonicCritical() << errorMessage;
 }
 
 void HolidayParserDriverPlan::parse()

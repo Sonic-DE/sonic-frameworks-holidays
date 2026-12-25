@@ -11,11 +11,12 @@
 
 #include "holidaycategories.h"
 
-#include <QDebug>
 #include <QFile>
 #include <QFileInfo>
 #include <QString>
 #include <QTest>
+
+#include <Sonic/Logging/Log>
 
 #include <algorithm>
 
@@ -24,28 +25,28 @@ QTEST_MAIN(HolidayRegionTest)
 void HolidayRegionTest::printMetadata(const KHolidays::HolidayRegion &region)
 {
     if (region.isValid()) {
-        qDebug() << "This regionCode = " << region.regionCode();
-        qDebug() << "Is valid? = " << region.isValid();
-        qDebug() << "Country code = " << region.countryCode();
-        qDebug() << "Language code = " << region.languageCode();
-        qDebug() << "Name = " << region.name();
-        qDebug() << "Description = " << region.description();
+        sonicDebug() << "This regionCode = " << region.regionCode();
+        sonicDebug() << "Is valid? = " << region.isValid();
+        sonicDebug() << "Country code = " << region.countryCode();
+        sonicDebug() << "Language code = " << region.languageCode();
+        sonicDebug() << "Name = " << region.name();
+        sonicDebug() << "Description = " << region.description();
     } else {
-        qDebug() << "Not Valid!";
+        sonicDebug() << "Not Valid!";
     }
-    qDebug() << "";
+    sonicDebug() << "";
 }
 
 void HolidayRegionTest::printHolidays(const KHolidays::Holiday::List &holidays)
 {
     if (!holidays.isEmpty()) {
         for (const KHolidays::Holiday &holiday : holidays) {
-            qDebug().nospace() << "Date = " << holiday.observedStartDate().toString(Qt::ISODate) << " Duration = " << holiday.duration()
-                               << " Name = " << holiday.name().leftJustified(20, /*QChar fill=*/QLatin1Char(' '), /*bool truncate=*/false)
-                               << " Category = " << holiday.categoryList();
+            sonicDebug().nospace() << "Date = " << holiday.observedStartDate().toString(Qt::ISODate) << " Duration = " << holiday.duration()
+                                   << " Name = " << holiday.name().leftJustified(20, /*QChar fill=*/QLatin1Char(' '), /*bool truncate=*/false)
+                                   << " Category = " << holiday.categoryList();
         }
     } else {
-        qDebug() << "No holidays";
+        sonicDebug() << "No holidays";
     }
 }
 
@@ -61,41 +62,41 @@ bool HolidayRegionTest::holidayListContains(const KHolidays::Holiday::List &holi
 
 void HolidayRegionTest::parseRegionCalendarYear(const KHolidays::HolidayRegion &region, int year, const QString &calendarType)
 {
-    qDebug() << "Parsing region = " << region.regionCode() << " year = " << year << " calendar = " << calendarType;
+    sonicDebug() << "Parsing region = " << region.regionCode() << " year = " << year << " calendar = " << calendarType;
     printHolidays(region.rawHolidaysWithAstroSeasons(year));
-    qDebug() << "";
+    sonicDebug() << "";
 }
 
 void HolidayRegionTest::parseRegionDateRange(const KHolidays::HolidayRegion &region, const QDate &startDate, const QDate &endDate)
 {
-    qDebug() << "Parsing regionCode = " << region.regionCode() << " start date = " << startDate.toString(Qt::ISODate)
-             << " end date = " << endDate.toString(Qt::ISODate);
+    sonicDebug() << "Parsing regionCode = " << region.regionCode() << " start date = " << startDate.toString(Qt::ISODate)
+                 << " end date = " << endDate.toString(Qt::ISODate);
     printHolidays(region.rawHolidaysWithAstroSeasons(startDate, endDate));
-    qDebug() << "";
+    sonicDebug() << "";
 }
 
 void HolidayRegionTest::parseRawRegionDateRange(const KHolidays::HolidayRegion &region, const QDate &startDate, const QDate &endDate)
 {
-    qDebug() << "Parsing regionCode = " << region.regionCode() << " start date = " << startDate.toString(Qt::ISODate)
-             << " end date = " << endDate.toString(Qt::ISODate);
+    sonicDebug() << "Parsing regionCode = " << region.regionCode() << " start date = " << startDate.toString(Qt::ISODate)
+                 << " end date = " << endDate.toString(Qt::ISODate);
     printHolidays(region.rawHolidaysWithAstroSeasons(startDate, endDate));
-    qDebug() << "";
+    sonicDebug() << "";
 }
 
 void HolidayRegionTest::parseRegionDate(const KHolidays::HolidayRegion &region, const QDate &date)
 {
-    qDebug() << "Parsing regionCode = " << region.regionCode() << " date = " << date.toString(Qt::ISODate);
+    sonicDebug() << "Parsing regionCode = " << region.regionCode() << " date = " << date.toString(Qt::ISODate);
     printHolidays(region.rawHolidaysWithAstroSeasons(date));
-    qDebug() << "";
+    sonicDebug() << "";
 }
 
 void HolidayRegionTest::parseRegionDateRangeCategory(KHolidays::HolidayRegion &region, const QDate &startDate, const QDate &endDate, const QString &category)
 {
-    qDebug() << "Parsing regionCode = " << region.regionCode() << " start date = " << startDate.toString(Qt::ISODate)
-             << " end date = " << endDate.toString(Qt::ISODate) << " category = " << category;
+    sonicDebug() << "Parsing regionCode = " << region.regionCode() << " start date = " << startDate.toString(Qt::ISODate)
+                 << " end date = " << endDate.toString(Qt::ISODate) << " category = " << category;
     region.setCategories({category});
     printHolidays(region.rawHolidays(startDate, endDate));
-    qDebug() << "";
+    sonicDebug() << "";
 }
 
 void HolidayRegionTest::testLoadFileCalendarSystems()
@@ -109,7 +110,7 @@ void HolidayRegionTest::testLoadFileCalendarSystems()
     parseRegionCalendarYear(region, 2023);
     parseRegionCalendarYear(region, 2024);
     parseRegionCalendarYear(region, 2025);
-    qDebug() << "";
+    sonicDebug() << "";
 }
 
 void HolidayRegionTest::testLoadFile()
@@ -123,7 +124,7 @@ void HolidayRegionTest::testLoadFile()
     parseRegionCalendarYear(region, 2023);
     parseRegionCalendarYear(region, 2024);
     parseRegionCalendarYear(region, 2025);
-    qDebug() << "";
+    sonicDebug() << "";
 }
 
 void HolidayRegionTest::testGb()
@@ -182,22 +183,22 @@ void HolidayRegionTest::testRegions()
 {
     QTest::failOnWarning(QRegularExpression("syntax error"));
 
-    qDebug() << "Available region codes:";
+    sonicDebug() << "Available region codes:";
     const QStringList regionCodes = KHolidays::HolidayRegion::regionCodes();
     for (const QString &regionCode : regionCodes) {
         KHolidays::HolidayRegion testRegion(regionCode);
-        qDebug() << regionCode << " = " << testRegion.name();
+        sonicDebug() << regionCode << " = " << testRegion.name();
     }
-    qDebug() << "";
+    sonicDebug() << "";
 
-    qDebug() << "This years holidays:";
+    sonicDebug() << "This years holidays:";
     for (const QString &regionCode : regionCodes) {
         KHolidays::HolidayRegion testRegion(regionCode);
         printMetadata(testRegion);
         parseRegionCalendarYear(testRegion, QDate::currentDate().year());
-        qDebug() << "";
+        sonicDebug() << "";
     }
-    qDebug() << "";
+    sonicDebug() << "";
 }
 
 void HolidayRegionTest::testDefaultRegions()

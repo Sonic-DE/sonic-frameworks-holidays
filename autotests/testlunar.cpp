@@ -9,8 +9,8 @@
 #include "testlunar.h"
 #include "kholidays/lunarphase.h"
 
-#include <QDebug>
 #include <QTest>
+#include <Sonic/Logging/Log>
 
 QTEST_MAIN(LunarTest)
 
@@ -102,16 +102,16 @@ void LunarTest::test2005()
         LunarPhase::Phase phase = lp.phaseAtDate(qd);
         if (phase == LunarPhase::FirstQuarter) {
             firstQuarter.append(qd);
-            qDebug() << "first quarter" << qd;
+            sonicDebug() << "first quarter" << qd;
         } else if (phase == LunarPhase::FullMoon) {
             fullMoon.append(qd);
-            qDebug() << "full moon" << qd;
+            sonicDebug() << "full moon" << qd;
         } else if (phase == LunarPhase::LastQuarter) {
             lastQuarter.append(qd);
-            qDebug() << "last quarter" << qd;
+            sonicDebug() << "last quarter" << qd;
         } else if (phase == LunarPhase::NewMoon) {
             newMoon.append(qd);
-            qDebug() << "new moon" << qd;
+            sonicDebug() << "new moon" << qd;
         }
     }
     QCOMPARE(fQ2005, firstQuarter);
@@ -197,16 +197,16 @@ void LunarTest::test2007()
         LunarPhase::Phase phase = lp.phaseAtDate(qd);
         if (phase == LunarPhase::FirstQuarter) {
             firstQuarter.append(qd);
-            qDebug() << "first quarter" << qd;
+            sonicDebug() << "first quarter" << qd;
         } else if (phase == LunarPhase::FullMoon) {
             fullMoon.append(qd);
-            qDebug() << "full moon" << qd;
+            sonicDebug() << "full moon" << qd;
         } else if (phase == LunarPhase::LastQuarter) {
             lastQuarter.append(qd);
-            qDebug() << "last quarter" << qd;
+            sonicDebug() << "last quarter" << qd;
         } else if (phase == LunarPhase::NewMoon) {
             newMoon.append(qd);
-            qDebug() << "new moon" << qd;
+            sonicDebug() << "new moon" << qd;
         }
     }
     QCOMPARE(fQ2007, firstQuarter);

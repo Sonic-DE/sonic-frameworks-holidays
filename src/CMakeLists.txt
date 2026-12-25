@@ -42,6 +42,7 @@ target_sources(
         sunriseset.h
         zodiac.cpp
         zodiac.h
+        sonic_logging_component.cpp
         ../holidays/holidays.qrc
 )
 bison_target(
@@ -68,14 +69,6 @@ target_sources(
 
 ecm_create_qm_loader(KF6Holidays libkholidays6_qt)
 
-ecm_qt_declare_logging_category(KF6Holidays
-    HEADER kholidays_debug.h
-    IDENTIFIER KHOLIDAYS_LOG
-    CATEGORY_NAME kf.holidays
-    DESCRIPTION "KHolidays"
-    EXPORT KHOLIDAYS
-)
-
 ecm_generate_export_header(KF6Holidays
     VERSION  ${KF_VERSION}
     USE_VERSION_HEADER
@@ -91,7 +84,7 @@ target_include_directories(KF6Holidays PUBLIC "$<BUILD_INTERFACE:${KHolidays_SOU
 target_include_directories(KF6Holidays PRIVATE "${CMAKE_BINARY_DIR}/src")
 target_include_directories(KF6Holidays SYSTEM PRIVATE ${FLEX_INCLUDE_DIRS})
 
-target_link_libraries(KF6Holidays PUBLIC Qt6::Core)
+target_link_libraries(KF6Holidays PUBLIC Qt6::Core PRIVATE Sonic::Logging)
 
 ecm_generate_headers(KHolidays_CamelCase_HEADERS
   HEADER_NAMES
@@ -129,12 +122,6 @@ install(
 add_subdirectory(declarative)
 
 ecm_generate_qdoc(KF6Holidays kholidays.qdocconf)
-
-ecm_qt_install_logging_categories(
-    EXPORT KHOLIDAYS
-    FILE kholidays.categories
-    DESTINATION "${KDE_INSTALL_LOGGINGCATEGORIESDIR}"
-)
 
 ecm_add_installed_library_check(KF6Holidays
     PACKAGE_NAME "KF6Holidays"

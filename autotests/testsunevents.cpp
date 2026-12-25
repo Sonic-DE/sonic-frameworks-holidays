@@ -10,6 +10,8 @@
 
 #include <QTest>
 
+#include <Sonic/Logging/Log>
+
 QTEST_MAIN(SunEventsTest)
 
 using namespace KHolidays;
@@ -281,7 +283,7 @@ static bool verifyTransitPoint(const QDateTime &now, const QDateTime &actual, co
 {
     const int difference = std::abs(actual.secsTo(expected));
     if (difference > tolerance) {
-        qDebug() << now << actual << expected << tolerance;
+        sonicDebug() << now << actual << expected << tolerance;
         return false;
     }
     return true;
@@ -316,11 +318,11 @@ static bool verifyPolarDayRange(QDate begin, QDate end, double latitude, bool ex
         const QDateTime dateTime(date, QTime(12, 0), QTimeZone::utc());
         const SunEvents transit(dateTime, latitude, 0.0);
         if (transit.isPolarDay() != expected) {
-            qDebug() << date << latitude << transit.isPolarDay() << expected;
+            sonicDebug() << date << latitude << transit.isPolarDay() << expected;
             return false;
         }
         if (expected && transit.sunrise().isValid() && transit.sunset().isValid()) {
-            qDebug() << date << latitude << transit.sunrise() << transit.sunset();
+            sonicDebug() << date << latitude << transit.sunrise() << transit.sunset();
             return false;
         }
     }
@@ -333,7 +335,7 @@ static bool verifyPolarTwilightRange(QDate begin, QDate end, double latitude, bo
         const QDateTime dateTime(date, QTime(12, 0), QTimeZone::utc());
         const SunEvents transit(dateTime, latitude, 0.0);
         if (transit.isPolarTwilight() != expected) {
-            qDebug() << date << latitude << transit.isPolarTwilight() << expected;
+            sonicDebug() << date << latitude << transit.isPolarTwilight() << expected;
             return false;
         }
     }
@@ -346,11 +348,11 @@ static bool verifyPolarNightRange(QDate begin, QDate end, double latitude, bool 
         const QDateTime dateTime(date, QTime(12, 0), QTimeZone::utc());
         const SunEvents transit(dateTime, latitude, 0.0);
         if (transit.isPolarNight() != expected) {
-            qDebug() << date << latitude << transit.isPolarNight() << expected;
+            sonicDebug() << date << latitude << transit.isPolarNight() << expected;
             return false;
         }
         if (expected && transit.sunrise().isValid() && transit.sunset().isValid()) {
-            qDebug() << date << latitude << transit.sunrise() << transit.sunset();
+            sonicDebug() << date << latitude << transit.sunrise() << transit.sunset();
             return false;
         }
     }

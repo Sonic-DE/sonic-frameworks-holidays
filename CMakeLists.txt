@@ -18,7 +18,6 @@ include(ECMSetupVersion)
 include(ECMPoQmTools)
 include(FeatureSummary)
 include(ECMCoverageOption)
-include(ECMQtDeclareLoggingCategory)
 include(KDEGitCommitHooks)
 include(ECMGenerateExportHeader)
 include(ECMDeprecationSettings)
@@ -86,6 +85,8 @@ if(GIT_SOURCE_TARBALL)
         endif()
     endif()
 endif()
+
+find_package(SonicLogging ${KF_VERSION} CONFIG REQUIRED)
 
 find_package(FLEX REQUIRED)
 set_package_properties(

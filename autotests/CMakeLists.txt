@@ -2,12 +2,16 @@ include(ECMMarkAsTest)
 
 find_package(Qt6Test CONFIG REQUIRED)
 
+# Tests that log compile sonic_logging_component.cpp once.
+link_libraries(Sonic::Logging)
+
 ########### next target ###############
 
 add_executable(
     testlunar
     testlunar.cpp
     testlunar.h
+    sonic_logging_component.cpp
 )
 add_test(NAME testlunar COMMAND testlunar)
 ecm_mark_as_test(testlunar)
@@ -38,6 +42,7 @@ add_executable(
     testsunriseset
     testsunriseset.cpp
     testsunriseset.h
+    sonic_logging_component.cpp
 )
 add_test(NAME testsunriseset COMMAND testsunriseset)
 ecm_mark_as_test(testsunriseset)
@@ -64,6 +69,7 @@ add_executable(
     testholidayregion
     testholidayregion.cpp
     testholidayregion.h
+    sonic_logging_component.cpp
 )
 add_test(NAME testholidayregion COMMAND testholidayregion)
 set_target_properties(
@@ -86,6 +92,7 @@ add_executable(
     testsunevents
     testsunevents.cpp
     testsunevents.h
+    sonic_logging_component.cpp
 )
 add_test(NAME testsunevents COMMAND testsunevents)
 ecm_mark_as_test(testsunevents)

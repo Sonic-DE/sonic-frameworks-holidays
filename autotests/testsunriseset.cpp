@@ -13,6 +13,8 @@ using namespace SunRiseSet;
 
 #include <QTest>
 
+#include <Sonic/Logging/Log>
+
 QTEST_MAIN(SunriseTest)
 
 void SunriseTest::TestSunrise()
@@ -129,11 +131,11 @@ static bool verifyPolarDayRange(QDate begin, QDate end, double latitude, bool ex
 {
     for (QDate date = begin; date <= end; date = date.addDays(1)) {
         if (isPolarDay(date, latitude) != expected) {
-            qDebug() << date << latitude << isPolarDay(date, latitude) << expected;
+            sonicDebug() << date << latitude << isPolarDay(date, latitude) << expected;
             return false;
         }
         if (expected && utcSunrise(date, latitude, 0.0).isValid() && utcSunset(date, latitude, 0.0).isValid()) {
-            qDebug() << date << latitude << utcSunrise(date, latitude, 0.0) << utcSunset(date, latitude, 0.0);
+            sonicDebug() << date << latitude << utcSunrise(date, latitude, 0.0) << utcSunset(date, latitude, 0.0);
             return false;
         }
     }
@@ -144,7 +146,7 @@ static bool verifyPolarTwilightRange(QDate begin, QDate end, double latitude, bo
 {
     for (QDate date = begin; date <= end; date = date.addDays(1)) {
         if (isPolarTwilight(date, latitude) != expected) {
-            qDebug() << date << latitude << isPolarTwilight(date, latitude) << expected;
+            sonicDebug() << date << latitude << isPolarTwilight(date, latitude) << expected;
             return false;
         }
     }
@@ -155,11 +157,11 @@ static bool verifyPolarNightRange(QDate begin, QDate end, double latitude, bool 
 {
     for (QDate date = begin; date <= end; date = date.addDays(1)) {
         if (isPolarNight(date, latitude) != expected) {
-            qDebug() << date << latitude << isPolarNight(date, latitude) << expected;
+            sonicDebug() << date << latitude << isPolarNight(date, latitude) << expected;
             return false;
         }
         if (expected && utcSunrise(date, latitude, 0.0).isValid() && utcSunset(date, latitude, 0.0).isValid()) {
-            qDebug() << date << latitude << utcSunrise(date, latitude, 0.0) << utcSunset(date, latitude, 0.0);
+            sonicDebug() << date << latitude << utcSunrise(date, latitude, 0.0) << utcSunset(date, latitude, 0.0);
             return false;
         }
     }
